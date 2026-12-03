@@ -1,0 +1,242 @@
+<title>64 символа Tau</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Unbounded:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: одна колонка, видео-страница. Тёмная основа (как сами видео), красный и синий из символов, золото для акцента. */
+:root{
+  --bg:#0c0d13; --bg2:#14161f; --fg:#e9e9f0; --mute:#9a9cae; --line:#2a2d3b;
+  --red:#ee6a63; --blue:#6d9bff; --gold:#e0b968; --green:#4fd68a;
+  --f-disp:'Unbounded','Manrope',system-ui,sans-serif; --f-body:'Manrope',system-ui,sans-serif; --f-mono:'JetBrains Mono',ui-monospace,monospace;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){
+  --bg:#f6f5f1; --bg2:#ecebe5; --fg:#16171d; --mute:#5d5f70; --line:#d3d2ca;
+  --red:#c4342d; --blue:#2c5fd1; --gold:#8a6410; --green:#1b8a52; color-scheme:light}}
+:root[data-theme="light"]{
+  --bg:#f6f5f1; --bg2:#ecebe5; --fg:#16171d; --mute:#5d5f70; --line:#d3d2ca;
+  --red:#c4342d; --blue:#2c5fd1; --gold:#8a6410; --green:#1b8a52; color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--f-body);
+  padding-block:0 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-disp);font-weight:700;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,6vw,3.6rem);letter-spacing:-.02em}
+h2{font-size:clamp(1.25rem,3vw,1.7rem);margin-bottom:.4em}
+p{margin:0 0 1em;max-width:68ch}
+a{color:var(--blue)}
+a:focus-visible,button:focus-visible,summary:focus-visible,video:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-block:16px;border-bottom:1px solid var(--line);font-family:var(--f-mono);font-size:.78rem;color:var(--mute)}
+.langs{display:flex;gap:6px}
+.langs button{font:600 .78rem var(--f-mono);color:var(--mute);background:none;border:1px solid var(--line);border-radius:4px;padding:4px 9px;cursor:pointer}
+.langs button[aria-pressed="true"]{color:var(--bg);background:var(--gold);border-color:var(--gold)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center;padding-block:clamp(28px,6vw,64px)}
+.hero p.lead{font-size:1.15rem;color:var(--fg)}
+.sym{width:100%;max-width:260px;justify-self:center}
+.cta{display:inline-block;margin-top:.4em;font:600 .95rem var(--f-body);color:var(--bg);background:var(--gold);padding:10px 18px;border-radius:6px;text-decoration:none}
+.vid{position:relative}
+video{display:block;width:100%;background:#000;border-radius:6px;aspect-ratio:16/9;object-fit:contain}
+video.sq{aspect-ratio:1}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-block:32px;border-block:1px solid var(--line);margin-block:8px 48px}
+.facts div{min-width:0}
+.facts b{display:block;font:700 2rem var(--f-disp);color:var(--gold);line-height:1.1;margin-bottom:6px}
+.facts span{color:var(--mute);font-size:.95rem}
+section{margin-bottom:56px}
+.lede{color:var(--mute);margin-bottom:1.4em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 28px}
+figure{margin:0;min-width:0}
+figcaption{padding-top:10px;font-size:.95rem}
+figcaption b{display:block;font-family:var(--f-disp);font-weight:500;font-size:1rem;margin-bottom:2px}
+.tag{font:600 .7rem var(--f-mono);letter-spacing:.08em;padding:2px 6px;border-radius:3px;margin-left:6px;vertical-align:2px;background:var(--blue);color:var(--bg)}
+.dur{font-family:var(--f-mono);font-size:.78rem;color:var(--mute)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+th{font:600 .75rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+td.k{font-weight:700;white-space:nowrap}
+.ok{color:var(--green)}.mid{color:var(--gold)}.no{color:var(--red)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.box{border-left:3px solid var(--gold);padding:2px 0 2px 16px}
+.box h3{font-size:1rem;margin-bottom:6px}
+ul.plain{margin:0;padding-left:1.1em}
+ul.plain li{margin-bottom:.4em}
+code,.mono{font-family:var(--f-mono);font-size:.88em}
+details{border:1px dashed var(--line);border-radius:6px;padding:14px 18px;margin-top:40px;background:var(--bg2)}
+summary{cursor:pointer;font:600 .9rem var(--f-mono);color:var(--gold)}
+footer{border-top:1px solid var(--line);padding-top:20px;color:var(--mute);font-size:.9rem}
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr}.facts{grid-template-columns:1fr}.grid,.two{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+
+<div class="wrap">
+ <div class="top"><span data-t="kicker"></span><div class="langs" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="es">ES</button><button data-l="ru">RU</button></div></div>
+
+ <header class="hero">
+  <div>
+   <h1 data-t="h1"></h1>
+   <p class="lead" data-t="lead"></p>
+   <a class="cta" href="#videos" data-t="cta"></a>
+  </div>
+  <div class="vid">
+   <video id="main" controls playsinline preload="metadata" src="video/v1.mp4" aria-label="video"></video>
+   <div class="dur" style="margin-top:8px"><span data-t="v1t"></span> · 1:06 · <span data-t="nowords"></span></div>
+  </div>
+ </header>
+
+ <div class="facts">
+  <div><b>64</b><span data-t="f1"></span></div>
+  <div><b>8 + 56</b><span data-t="f2"></span></div>
+  <div><b>4¹⁴</b><span data-t="f3"></span></div>
+ </div>
+
+ <section>
+  <h2 data-t="whatH"></h2>
+  <div class="two">
+   <div>
+    <p data-t="what1"></p>
+    <p data-t="what2"></p>
+   </div>
+   <svg viewBox="0 0 320 170" role="img" aria-label="symbols" style="width:100%;height:auto">
+    <g fill="none" stroke-width="5" stroke-linecap="round">
+     <g transform="translate(20 20)"><path d="M10 25h110" stroke="var(--red)"/><path d="M65 25v100" stroke="var(--blue)"/></g>
+     <g transform="translate(180 20)"><path d="M10 125h110" stroke="var(--red)"/><path d="M65 25v100" stroke="var(--blue)"/></g>
+    </g>
+    <g fill="var(--mute)" font-family="JetBrains Mono, monospace" font-size="11"><text x="30" y="162" data-t="sym1"></text><text x="196" y="162" data-t="sym2"></text></g>
+   </svg>
+  </div>
+ </section>
+
+ <section id="videos">
+  <h2 data-t="vidH"></h2>
+  <p class="lede" data-t="vidLede"></p>
+  <div class="grid">
+   <figure><video controls playsinline preload="metadata" src="video/v2.mp4" class="sq" aria-label="ring"></video><figcaption><b data-t="v2t"></b><span data-t="v2d"></span> <span class="dur">1:18</span></figcaption></figure>
+   <figure><video controls playsinline preload="metadata" src="video/v3.mp4" aria-label="axis"></video><figcaption><b><span data-t="v3t"></span><span class="tag">3D</span></b><span data-t="v3d"></span> <span class="dur">0:52</span></figcaption></figure>
+   <figure><video controls playsinline preload="metadata" src="video/v4.mp4" aria-label="rod"></video><figcaption><b><span data-t="v4t"></span><span class="tag">3D</span></b><span data-t="v4d"></span> <span class="dur">0:20</span></figcaption></figure>
+   <figure><video controls playsinline preload="metadata" src="video/v5.mp4" aria-label="sound"></video><figcaption><b data-t="v5t"></b><span data-t="v5d"></span> <span class="dur">0:50</span></figcaption></figure>
+   <figure><video controls playsinline preload="metadata" src="video/v6.mp4" aria-label="groups"></video><figcaption><b data-t="v6t"></b><span data-t="v6d"></span> <span class="dur">1:12</span></figcaption></figure>
+   <figure><video controls playsinline preload="metadata" src="video/v7.mp4" aria-label="compare"></video><figcaption><b data-t="v7t"></b><span data-t="v7d"></span> <span class="dur">1:10</span></figcaption></figure>
+  </div>
+ </section>
+
+ <section>
+  <h2 data-t="checkH"></h2>
+  <p class="lede" data-t="checkLede"></p>
+  <div class="tw"><table>
+   <thead><tr><th data-t="th1"></th><th data-t="th2"></th></tr></thead>
+   <tbody>
+    <tr><td class="k ok" data-t="s1"></td><td data-t="s1t"></td></tr>
+    <tr><td class="k mid" data-t="s2"></td><td data-t="s2t"></td></tr>
+    <tr><td class="k no" data-t="s3"></td><td data-t="s3t"></td></tr>
+    <tr><td class="k no" data-t="s4"></td><td data-t="s4t"></td></tr>
+   </tbody>
+  </table></div>
+ </section>
+
+ <section>
+  <h2 data-t="verH"></h2>
+  <div class="two">
+   <div class="box"><h3 data-t="ver1H"></h3><p data-t="ver1"></p></div>
+   <div class="box"><h3 data-t="ver2H"></h3><p data-t="ver2"></p></div>
+  </div>
+ </section>
+
+ <section>
+  <h2 data-t="relH"></h2>
+  <p data-t="rel0"></p>
+  <ul class="plain">
+   <li><a href="https://arxiv.org/html/2601.07175v2" target="_blank" rel="noopener">Radisic, “Optimal Equivariant Matchings on the 6-Cube”</a> <span data-t="rel1"></span></li>
+   <li><a href="https://arxiv.org/pdf/2610.33676" target="_blank" rel="noopener">Kim, “Extremal diagonal-coherent binary codes … and the 64 I-Ching hexagrams”</a> <span data-t="rel2"></span></li>
+   <li><a href="https://designviz.osu.edu/iching/" target="_blank" rel="noopener">Shen, “Visualizing I-Ching”</a> <span data-t="rel3"></span></li>
+  </ul>
+ </section>
+
+ <section>
+  <h2 data-t="aiH"></h2>
+  <p data-t="ai"></p>
+ </section>
+
+ <footer>
+  <p><span data-t="author"></span> · <span data-t="lic"></span></p>
+  <p data-t="ver">v0.1 · 2026-12-03</p>
+ </footer>
+</div>
+
+<script>
+const T={
+ru:{kicker:'Открытая работа',h1:'64 символа Tau',lead:'Новая система знаков. Она выросла из 64 гексаграмм Книги Перемен: два знака в форме буквы Т дают 64 символа, у каждого своя форма и своя мелодия. Всё показано без слов.',cta:'Смотреть видео',v1t:'Откуда 64',nowords:'без слов',
+f1:'символа замыкаются в одно кольцо из 64 шагов без разрыва',f2:'8 одиночных и 56 двойных знаков, двойные: 14 форм по 4 поворота',f3:'мест на кольце памяти из 14 колёс по 4 положения',
+whatH:'Что это',what1:'Каждый символ собран из красной линии и синей: отрезок и перпендикуляр к его середине. Знаков, у которых перпендикуляр один, восемь; у остальных 56 есть вторая синяя линия. Весь набор переходит сам в себя при повороте на 90° и при зеркале.',what2:'Из этих знаков можно строить записи, кольцо памяти и мелодии. Это не замена двоичному коду. Это другой способ записи, у которого есть свои плюсы и свои минусы, и мы показываем оба.',sym1:'знак Т',sym2:'знак Т вверх ногами',
+vidH:'Смотреть без слов',vidLede:'Видео короткие, без текста: можно понять, не зная языка. Два из них показывают систему в объёме.',
+v2t:'Кольцо 64',v2d:'Все 64 знака встают в одно замкнутое кольцо. Рядом: 48 двоичных ячеек вмещают столько же, сколько 8 знаков.',
+v3t:'Ось 64 знака',v3d:'Все знаки на одной оси, вращение по четвертям. Набор остаётся замкнутым.',
+v4t:'Два экрана на одном стержне',v4d:'14 дисков-рисунков на общем стержне, каждый поворачивается по четвертям. Левый и правый экран видят стержень с двух концов.',
+v5t:'Звук знаков',v5d:'У каждого знака своя мелодия. У всех 64 мелодии разные.',
+v6t:'56 двойных знаков',v6d:'Двойные знаки по четырём группам.',
+v7t:'Честный счёт',v7d:'Сравнение с 0 и 1 по десяти признакам: шесть в пользу 0/1, четыре в пользу 64 символов.',
+checkH:'Что проверено, а что нет',checkLede:'Мы делим всё на четыре части, чтобы никто не принял гипотезу за доказанный факт.',th1:'Статус',th2:'Что именно',
+s1:'Проверено счётом',s1t:'64 знака замыкаются в кольцо из 64 шагов. Набор замкнут при повороте на 90° и при зеркале. 64 = 8 одиночных + 56 двойных. 6 двоичных разрядов = 1 символ (2⁴⁸ = 64⁸). Кольцо памяти из 14 колёс даёт 4¹⁴ = 268 435 456 мест, и программа проверяет, что соседние места отличаются поворотом одного колеса. У всех 64 знаков разные мелодии.',
+s2:'Измерено на модели',s2t:'Два самых похожих знака различаются на одну клетку рисунка. При записи шагами ловится около 96% случайных замен знака, при записи целым знаком 0%. Модель шума грубая, это оценка, а не опыт на железе.',
+s3:'Гипотеза',s3t:'Что такой набор знаков удобен как носитель информации. Что выбор двух знаков-основ (Гром и Гора) естественен. Это решение автора, а не теорема.',
+s4:'Пока не сделано',s4t:'Нет устройства. Нет таблиц сложения и умножения для 64 знаков. Нет исправления ошибок. Не проверено, как кольцо ведёт себя с шумом.',
+verH:'Как проверить самому',ver1H:'Без программиста',ver1:'Открой файл Tau Builder в браузере: он работает без интернета. Введи слово, и он покажет знаки и сыграет мелодию.',ver2H:'С программистом',ver2:'Кольцо памяти написано на Python, в нём встроена самопроверка: запустить файл, и все проверки выводятся на экран.',
+relH:'Рядом с чем стоит работа',rel0:'Это работы других людей, мы их не продолжаем и не заменяем. Они показывают, с какой стороны к 64 гексаграммам подходят специалисты.',
+rel1:'порядок Вэнь-вана как оптимальное парное расположение.',rel2:'коды длины 6 и 64 гексаграммы.',rel3:'интерактивная картина текста Книги Перемен.',
+aiH:'Кто это сделал',ai:'Идея и решения принадлежат автору. Расчёты, программы и видео сделаны вместе с ИИ (Claude, Anthropic). Все числа выше можно перепроверить программой. Если что-то не сходится, напишите нам.',
+author:'Автор: Андрей Жилкин, Росес (Испания)',lic:'© 2026 Андрей Жилкин. Все права защищены. Авторское право США TXu002365604. Связь: azhilkin606@gmail.com',ver:'версия 0.1 · 3 декабря 2026',
+},
+en:{kicker:'Open work',h1:'64 Tau symbols',lead:'A new system of signs. It grew out of the 64 hexagrams of the Book of Changes: two T-shaped signs give 64 symbols, each with its own shape and its own melody. Everything is shown without words.',cta:'Watch the videos',v1t:'Where 64 comes from',nowords:'no words',
+f1:'symbols close into one ring of 64 steps with no break',f2:'8 single and 56 double signs; the doubles are 14 shapes in 4 rotations',f3:'places on a memory ring of 14 wheels with 4 positions each',
+whatH:'What it is',what1:'Every symbol is made of a red line and a blue line: a segment and a perpendicular to its midpoint. Eight signs have one perpendicular; the other 56 have a second blue line. The whole set maps onto itself under a 90° turn and under a mirror.',what2:'These signs can be used to build records, a memory ring and melodies. It is not a replacement for binary code. It is another way to write, with its own strengths and weaknesses, and we show both.',sym1:'sign T',sym2:'sign T upside down',
+vidH:'Watch without words',vidLede:'The videos are short and have no text, so they can be understood without a shared language. Two of them show the system in 3D.',
+v2t:'Ring of 64',v2d:'All 64 signs stand in one closed ring. Beside it: 48 binary cells hold as much as 8 signs.',
+v3t:'Axis of 64 signs',v3d:'All signs on one axis, turning by quarters. The set stays closed.',
+v4t:'Two screens on one rod',v4d:'14 picture discs on a shared rod, each turning by quarters. The left and right screens look at the rod from its two ends.',
+v5t:'Sound of the signs',v5d:'Each sign has its own melody. All 64 melodies are different.',
+v6t:'56 double signs',v6d:'The double signs in four groups.',
+v7t:'An honest tally',v7d:'Comparison with 0 and 1 on ten points: six for 0/1, four for 64 symbols.',
+checkH:'What is checked and what is not',checkLede:'We split everything into four parts so nobody takes a hypothesis for a proven fact.',th1:'Status',th2:'What exactly',
+s1:'Checked by counting',s1t:'The 64 signs close into a ring of 64 steps. The set is closed under a 90° turn and under a mirror. 64 = 8 single + 56 double. 6 binary digits = 1 symbol (2⁴⁸ = 64⁸). The memory ring of 14 wheels gives 4¹⁴ = 268,435,456 places, and a program checks that neighbouring places differ by one wheel turning. All 64 signs have different melodies.',
+s2:'Measured on a model',s2t:'The two most similar signs differ by one cell of the drawing. With step-by-step writing about 96% of random sign swaps are caught; with whole-symbol writing, 0%. The noise model is rough: this is an estimate, not a hardware test.',
+s3:'Hypothesis',s3t:'That this set of signs is convenient as an information carrier. That the choice of two base signs (Thunder and Mountain) is natural. This is the author’s decision, not a theorem.',
+s4:'Not done yet',s4t:'No device. No addition and multiplication tables for 64 signs. No error correction. How the ring behaves with noise is untested.',
+verH:'Check it yourself',ver1H:'Without a programmer',ver1:'Open the Tau Builder file in a browser; it works offline. Type a word and it shows the signs and plays the melody.',ver2H:'With a programmer',ver2:'The memory ring is written in Python with a built-in self-test: run the file and every check is printed on screen.',
+relH:'Where this work sits',rel0:'These are other people’s works. We do not continue or replace them. They show how specialists approach the 64 hexagrams.',
+rel1:'the King Wen order as an optimal pairing.',rel2:'length-6 codes and the 64 hexagrams.',rel3:'an interactive picture of the text of the Book of Changes.',
+aiH:'Who made this',ai:'The idea and decisions are the author’s. Calculations, programs and videos were made together with an AI (Claude, Anthropic). Every number above can be re-checked by a program. If something does not add up, write to us.',
+author:'Author: Andrey Zhilkin, Roses (Spain)',lic:'© 2026 Andrey Zhilkin. All rights reserved. US copyright TXu002365604. Contact: azhilkin606@gmail.com',ver:'version 0.1 · 3 December 2026',
+},
+es:{kicker:'Trabajo abierto',h1:'64 símbolos Tau',lead:'Un nuevo sistema de signos. Nació de los 64 hexagramas del Libro de los Cambios: dos signos en forma de T dan 64 símbolos, cada uno con su forma y su melodía. Todo se muestra sin palabras.',cta:'Ver los vídeos',v1t:'De dónde vienen los 64',nowords:'sin palabras',
+f1:'símbolos se cierran en un solo anillo de 64 pasos sin ruptura',f2:'8 signos simples y 56 dobles; los dobles son 14 formas en 4 giros',f3:'posiciones en un anillo de memoria de 14 ruedas con 4 posiciones cada una',
+whatH:'Qué es',what1:'Cada símbolo se forma con una línea roja y una azul: un segmento y su perpendicular por el punto medio. Ocho signos tienen una perpendicular; los otros 56 tienen una segunda línea azul. Todo el conjunto se transforma en sí mismo con un giro de 90° y con el espejo.',what2:'Con estos signos se pueden construir registros, un anillo de memoria y melodías. No sustituye al código binario. Es otra forma de escribir, con sus ventajas y sus desventajas, y mostramos las dos.',sym1:'signo T',sym2:'signo T al revés',
+vidH:'Ver sin palabras',vidLede:'Los vídeos son cortos y no tienen texto: se entienden sin saber el idioma. Dos de ellos muestran el sistema en 3D.',
+v2t:'Anillo de 64',v2d:'Los 64 signos forman un anillo cerrado. A su lado: 48 celdas binarias caben lo mismo que 8 signos.',
+v3t:'Eje de 64 signos',v3d:'Todos los signos en un eje, girando por cuartos. El conjunto sigue cerrado.',
+v4t:'Dos pantallas en un eje',v4d:'14 discos con dibujos en un eje común, cada uno gira por cuartos. La pantalla izquierda y la derecha ven el eje desde sus dos extremos.',
+v5t:'Sonido de los signos',v5d:'Cada signo tiene su melodía. Las 64 melodías son distintas.',
+v6t:'56 signos dobles',v6d:'Los signos dobles en cuatro grupos.',
+v7t:'Una cuenta honesta',v7d:'Comparación con 0 y 1 en diez puntos: seis a favor de 0/1, cuatro a favor de 64 símbolos.',
+checkH:'Qué está comprobado y qué no',checkLede:'Lo dividimos en cuatro partes para que nadie confunda una hipótesis con un hecho demostrado.',th1:'Estado',th2:'Qué exactamente',
+s1:'Comprobado contando',s1t:'Los 64 signos se cierran en un anillo de 64 pasos. El conjunto es cerrado con un giro de 90° y con el espejo. 64 = 8 simples + 56 dobles. 6 dígitos binarios = 1 símbolo (2⁴⁸ = 64⁸). El anillo de memoria de 14 ruedas da 4¹⁴ = 268 435 456 posiciones, y un programa comprueba que las posiciones vecinas se diferencian en el giro de una rueda. Los 64 signos tienen melodías distintas.',
+s2:'Medido en un modelo',s2t:'Los dos signos más parecidos se diferencian en una celda del dibujo. Escribiendo paso a paso se detecta cerca del 96% de los cambios aleatorios de signo; escribiendo el símbolo entero, 0%. El modelo de ruido es tosco: es una estimación, no una prueba con hardware.',
+s3:'Hipótesis',s3t:'Que este conjunto de signos sea cómodo como soporte de información. Que la elección de dos signos base (Trueno y Montaña) sea natural. Es una decisión del autor, no un teorema.',
+s4:'Aún sin hacer',s4t:'No hay dispositivo. No hay tablas de suma y multiplicación para 64 signos. No hay corrección de errores. No se ha probado cómo se comporta el anillo con ruido.',
+verH:'Compruébalo tú mismo',ver1H:'Sin programador',ver1:'Abre el archivo Tau Builder en el navegador; funciona sin internet. Escribe una palabra y muestra los signos y toca la melodía.',ver2H:'Con programador',ver2:'El anillo de memoria está escrito en Python con una autocomprobación: ejecuta el archivo y se imprimen todas las pruebas.',
+relH:'Junto a qué trabajos está',rel0:'Son trabajos de otras personas. No los continuamos ni los sustituimos. Muestran cómo abordan los especialistas los 64 hexagramas.',
+rel1:'el orden del rey Wen como emparejamiento óptimo.',rel2:'códigos de longitud 6 y los 64 hexagramas.',rel3:'una imagen interactiva del texto del Libro de los Cambios.',
+aiH:'Quién lo ha hecho',ai:'La idea y las decisiones son del autor. Los cálculos, programas y vídeos se hicieron junto con una IA (Claude, Anthropic). Todos los números anteriores se pueden volver a comprobar con un programa. Si algo no cuadra, escríbenos.',
+author:'Autor: Andrey Zhilkin, Roses (España)',lic:'© 2026 Andrey Zhilkin. Todos los derechos reservados. Copyright EE. UU. TXu002365604. Contacto: azhilkin606@gmail.com',ver:'versión 0.1 · 3 de diciembre de 2026',
+}
+};
+function setLang(l){
+  const d=T[l]||T.ru;document.documentElement.lang=l;
+  document.querySelectorAll('[data-t]').forEach(e=>{const k=e.dataset.t;if(d[k]!==undefined)e.textContent=d[k];});
+  document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+  try{localStorage.setItem('tau-lang',l)}catch(e){}
+}
+document.querySelectorAll('.langs button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+let L='en';try{L=localStorage.getItem('tau-lang')||''}catch(e){}
+if(!T[L]){L='en'}
+setLang(L);
+</script>
