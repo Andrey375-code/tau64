@@ -1,6 +1,6 @@
 # 64 Tau symbols
 
-A new system of 64 signs grown from the 64 hexagrams of the Book of Changes. Open `index.html` (page in English, Spanish, Russian) or visit the site: https://andrey375-code.github.io/chess---of-change/tau64/
+A new system of 64 signs grown from the 64 hexagrams of the Book of Changes. Open `index.html` (page in English, Spanish, Russian) or visit the site: https://andrey375-code.github.io/tau64/
 
 Short wordless videos are in `video/`.
 
