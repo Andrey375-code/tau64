@@ -1,8 +1,7 @@
-# 64 Tau symbols
+# 64 symbols and two chess games (for Prof. Jon-Lark Kim)
 
-A new system of 64 signs grown from the 64 hexagrams of the Book of Changes. Open `index.html` (page in English, Spanish, Russian) or visit the site: https://andrey375-code.github.io/tau64/
+Open `index.html` (English / Español). The film is in `video/`.
 
-Short wordless videos are in `video/`.
+Two games on Google Play: Espejo Yin-Yang (creative) and Chess of Change (battle).
 
-© 2026 Andrey Zhilkin (azhilkin606@gmail.com). All rights reserved. US copyright TXu002365604.
-You may view and share links to this work. Copying, changing or commercial use requires the author's written permission.
+© 2026 Andrey Zhilkin (azhilkin606@gmail.com). All rights reserved. You may view this page; copying, changing or sharing the link requires the author's permission.
